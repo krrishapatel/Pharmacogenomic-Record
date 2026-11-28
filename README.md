@@ -11,7 +11,7 @@ must not be used to make treatment decisions.**
 
 ## What this is
 
-PharmCAT is excellent and stateless: VCF in, report out. This project adds the
+PharmCAT is stateless: VCF in, report out. This project adds the
 layer it does not have: a persistent, version-stamped record that is written
 once, never modified, and re-evaluated every time a new drug is queried or a
 guideline is revised.
@@ -20,7 +20,7 @@ The pipeline:
 
 1. Parse a 23andMe raw export, rejecting an unrecognized vendor or genome build
    rather than guessing.
-2. Build a PharmCAT-ready VCF **keyed on rsID**. 23andMe reports GRCh37 and the
+2. Build a PharmCAT-ready VCF keyed on rsID. 23andMe reports GRCh37 and the
    PharmCAT position table is GRCh38; joining on rsID takes coordinates from the
    reference table and avoids a liftover step entirely.
 3. Run the pinned `pgkb/pharmcat:3.4.0` image. Star-allele calling is not
@@ -31,17 +31,17 @@ The pipeline:
 
 ## The invariant: absence of data is not absence of an interaction
 
-This is the whole point of the project. A drug query has three outcomes and they
+A drug query has three outcomes and they
 never collapse into one:
 
 | Outcome | Meaning | Exit code |
 |---|---|---|
 | `guidance_found` | Gene called, CPIC publishes guidance for this pair | 0 |
-| `no_guidance_for_pair` | Gene called **confidently**, CPIC publishes nothing | 0 |
-| `cannot_assess` | Gene `not_covered`/`indeterminate`, or no record, so **we do not know** | 2 |
+| `no_guidance_for_pair` | Gene called confidently, CPIC publishes nothing | 0 |
+| `cannot_assess` | Gene `not_covered`/`indeterminate`, or no record, so we do not know | 2 |
 
 Underneath sit three coverage states: `called`, `not_covered`, and
-`indeterminate`. **Coverage alone decides whether a gene is assessable**.
+`indeterminate`. Coverage alone decides whether a gene is assessable.
 Never the phenotype: F2, F5, VKORC1, CFTR, IFNL3 and ABCG2 legitimately have no
 metabolizer phenotype at all, so a `called` gene with `phenotype=None` is a real
 answer and is reported as one.
@@ -49,14 +49,14 @@ answer and is reported as one.
 `cannot_assess` is never rendered as reassurance. Presenting "we have no data"
 as "no interaction found" is the most dangerous thing this system could do, so
 the rendering is tested against a list of phrases it may not contain, and
-`cannot_assess` exits **2** rather than 0. A shell script writing
+`cannot_assess` exits 2 rather than 0. A shell script writing
 `if pharmacogenomic-record query codeine ...; then` must not read an unknown as
 an all-clear.
 
 ## Coverage honesty: expect "cannot assess" most of the time
 
-A gene is eligible to be `called` only if **every rsID-joinable position for
-that gene was covered** by the array. Strict, with no threshold and no ratio,
+A gene is eligible to be `called` only if every rsID-joinable position for
+that gene was covered by the array. Strict, with no threshold and no ratio,
 because there is no defensible one: PharmCAT assumes reference at any position
 it was not given, so a gene with 39 of 40 positions covered still yields a
 confident "*1/*1 Normal Metabolizer", and the missing position is exactly where
@@ -65,8 +65,8 @@ a variant would have been.
 Two facts about `pharmcat_positions_3.4.0.vcf` itself are fixed and verified
 (see `tests/test_reference_data.py`), independent of any array:
 
-- the table has **1226 positions**;
-- **208 of them carry no rsID at all**, so they can never be joined from a
+- the table has 1226 positions;
+- 208 of them carry no rsID at all, so they can never be joined from a
   23andMe file under any circumstances, no matter how good the array is.
 
 A consumer array genotypes only a very sparse subset of the 1018 rsID-bearing
@@ -86,8 +86,8 @@ Two further limits on the join, both structural:
   rsID-bearing and RYR1 78%, so even a perfect array could not fully inform them
   through this path. `unjoinable_positions` is reported for exactly this reason;
   it is a known residual gap, not a solved one.
-- Hemizygous calls are not encoded, which for a male sample means **no G6PD
-  position is usable at all**. G6PD is the only X-linked gene in the table, and
+- Hemizygous calls are not encoded, which for a male sample means no G6PD
+  position is usable at all. G6PD is the only X-linked gene in the table, and
   23andMe reports one allele per position for male non-PAR chrX, so all 67 of its
   rsID-joinable positions arrive as single letters and none becomes a VCF row.
   This is a limitation of this pipeline and not of VCF: a haploid `GT` of `0` or
@@ -120,13 +120,13 @@ pharmacogenomic-record --db records.db drift --changed-pair CYP2D6-codeine
 ### Example output
 
 Every block below is verbatim output from this tool, not an illustration. The
-inputs are the small **bundled test fixtures** under `tests/fixtures/`, not
+inputs are the small bundled test fixtures under `tests/fixtures/`, not
 anyone's real genome. The command line names the fixture in each case; they are
 not a measurement of any personal array.
 
-The two **ingest** blocks are reproducible on any checkout: their coverage
+The two ingest blocks are reproducible on any checkout: their coverage
 numbers are properties of the named fixtures and are re-derived by the test
-suite, so they do not need Docker. The **`query`** and **`drift`** blocks that
+suite, so they do not need Docker. The `query` and `drift` blocks that
 follow read from a *stored record*, and writing one requires `run_pharmcat`
 (Docker), which is not available here. They were produced on a Docker-capable
 machine after ingesting the synthetic `23andme_full_cyp2c19.txt` fixture end to
@@ -158,7 +158,7 @@ $ echo $?
 Those 4 covered positions (out of the 1226 in the table, 208 of which carry no
 rsID) leave zero genes eligible to be called, the sparse-array result the
 strict rule is built for. A larger fixture,
-`tests/fixtures/23andme_full_cyp2c19.txt`, which is **synthetic**, engineered
+`tests/fixtures/23andme_full_cyp2c19.txt`, which is synthetic, engineered
 to cover every rsID-joinable CYP2C19 and VKORC1 position, reports 36 covered
 positions and two fully covered genes, showing the other side of the rule:
 
@@ -248,7 +248,7 @@ $ pharmacogenomic-record --db records.db drift --changed-pair CYP2D6-codeine
 This output is a reference to published CPIC citations, keyed on stored gene calls. It is not a medical device, not clinical decision support, and not a basis for any treatment decision.
 ```
 
-A mistyped pair id gets a **warning**, never the reassuring "touches nobody"
+A mistyped pair id gets a warning, never the reassuring "touches nobody"
 negative a real-but-unmatched pair would get. An id that matched nothing was
 never checked, and that is not the same as a revision touching nobody:
 
@@ -298,7 +298,7 @@ the repo root), and `src/pharmacogenomic_record/data/.gitignore` ignores
 everything in that directory except the two committed reference tables. `work/`
 and `records.db` are ignored at the repo root.
 
-`tests/fixtures/23andme_full_cyp2c19.txt` is **synthetic**. It is not any
+`tests/fixtures/23andme_full_cyp2c19.txt` is synthetic. It is not any
 person's genotype data. It exists so the strict coverage rule can be exercised
 end to end, by covering every rsID-joinable CYP2C19 and VKORC1 position.
 
