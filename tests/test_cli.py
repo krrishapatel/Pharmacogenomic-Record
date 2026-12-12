@@ -16,6 +16,7 @@ from the repo root and from /tmp and must behave identically.
 """
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -363,14 +364,15 @@ def test_a_gene_with_no_covered_position_is_recorded_not_covered(tmp_path):
 
 
 def test_cmd_ingest_prints_coverage_and_surfaces_a_missing_docker(
-    store, tmp_path, capsys
+    store, tmp_path, capsys, monkeypatch
 ):
     """Coverage is reported before PharmCAT is attempted, and the failure raises.
 
-    Docker is absent in this environment, so this exercises the ingest half and
-    proves the PharmCAT failure is surfaced rather than turned into an empty
-    record.
+    The missing docker is forced, so this exercises the ingest half and proves
+    the PharmCAT failure is surfaced rather than turned into an empty record on
+    any host, including one where docker and the PharmCAT image are present.
     """
+    monkeypatch.setattr(caller.shutil, "which", lambda name: None)
     with pytest.raises(PharmcatError):
         cmd_ingest(
             store,
@@ -410,6 +412,9 @@ def test_error_line_is_ordered_after_the_output_it_follows(tmp_path):
             ],
             stdout=handle,
             stderr=subprocess.STDOUT,
+            # An empty PATH hides docker, so the run fails at PharmCAT on any
+            # host. sys.executable is absolute and does not need PATH.
+            env={**os.environ, "PATH": ""},
         )
 
     lines = log.read_text().splitlines()

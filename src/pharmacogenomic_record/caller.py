@@ -299,6 +299,39 @@ def _resolve(gene: str, entry: object) -> GeneCall:
     return GeneCall(gene, call.label, call.phenotype, CALLED)
 
 
+def _gene_entries(payload: dict, path: Path) -> dict:
+    """The per-gene entries of a phenotype file, as {gene: {"diplotypes": [...]}}.
+
+    PharmCAT 3.x (the version this package pins) writes `geneReports`, one
+    report per gene, with the diplotypes it based its drug recommendations on
+    under `recommendationDiplotypes`. Those are the diplotypes CPIC guidance is
+    keyed on, so they are the ones read here. The older top-level `phenotypes`
+    shape is still accepted. A file with neither is unparseable, never empty.
+    """
+    reports = payload.get("geneReports")
+    if isinstance(reports, dict):
+        entries = {}
+        for gene, report in reports.items():
+            if not isinstance(report, dict):
+                raise PharmcatError(
+                    f"PharmCAT output for {gene} is not an object: {report!r}"
+                )
+            entries[gene] = {
+                "gene": gene,
+                "diplotypes": report.get("recommendationDiplotypes"),
+            }
+        return entries
+
+    phenotypes = payload.get("phenotypes")
+    if isinstance(phenotypes, dict):
+        return phenotypes
+
+    raise PharmcatError(
+        f"PharmCAT output {path} has no usable 'geneReports' or 'phenotypes' "
+        f"object; refusing to treat unparseable output as an empty result"
+    )
+
+
 def parse_phenotype_json(
     path: Path,
     uncovered_genes: Iterable[str],
@@ -349,13 +382,7 @@ def parse_phenotype_json(
             f"(got {type(payload).__name__})"
         )
 
-    phenotypes = payload.get("phenotypes")
-    if not isinstance(phenotypes, dict):
-        raise PharmcatError(
-            f"PharmCAT output {path} has no usable 'phenotypes' object "
-            f"(got {type(phenotypes).__name__}); refusing to treat unparseable "
-            f"output as an empty result"
-        )
+    phenotypes = _gene_entries(payload, path)
 
     calls: list[GeneCall] = []
     seen: set[str] = set()

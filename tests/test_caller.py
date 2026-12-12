@@ -797,3 +797,74 @@ def test_vcf_basename_strips_double_extension(name, expected):
     from pharmacogenomic_record.caller import _vcf_basename
 
     assert _vcf_basename(Path("/tmp") / name) == expected
+
+
+# Real PharmCAT 3.4.0 output, trimmed to the fields the parser reads. Every
+# fixture above is hand-written in the older top-level `phenotypes` shape, which
+# PharmCAT 3.x no longer writes, so the whole suite passed while every real
+# ingest failed. This one came out of the pinned image, run on the SYNTHETIC
+# 23andme_full_cyp2c19.txt fixture.
+REAL_340 = FIXTURES / "pharmcat_3.4.0_phenotype_synthetic.json"
+
+# The coverage `ingest` reported for that same file.
+REAL_FULL = {"CYP2C19", "VKORC1"}
+REAL_UNCOVERED = {
+    "ABCG2", "CACNA1S", "CFTR", "CYP2B6", "CYP2C9", "CYP2D6", "CYP3A4", "CYP3A5",
+    "CYP4F2", "DPYD", "F2", "F5", "G6PD", "IFNL3", "NAT2", "NUDT15", "RYR1",
+    "SLCO1B1", "TPMT", "UGT1A1",
+}
+
+
+def real_calls():
+    calls = parse_phenotype_json(
+        REAL_340, uncovered_genes=REAL_UNCOVERED, partially_covered_genes=set(),
+        fully_covered_genes=REAL_FULL,
+    )
+    return {c.gene: c for c in calls}
+
+
+def test_reads_real_pharmcat_340_gene_reports():
+    by_gene = real_calls()
+    assert by_gene["VKORC1"] == GeneCall(
+        gene="VKORC1",
+        diplotype="rs9923231 reference (C)/rs9923231 reference (C)",
+        phenotype=None,
+        coverage="called",
+    )
+
+
+def test_real_no_result_is_indeterminate_even_when_fully_covered():
+    """PharmCAT answered "No Result" for CYP2C19 although every rsID-joinable
+    position was present: the positions a 23andMe file cannot name are missing.
+    That must not become a call."""
+    assert real_calls()["CYP2C19"] == GeneCall("CYP2C19", None, None, "indeterminate")
+
+
+def test_real_uncovered_genes_stay_not_covered():
+    by_gene = real_calls()
+    assert by_gene["CYP2D6"].coverage == "not_covered"
+    # Genes PharmCAT reports that coverage knows nothing about (HLA, MT-RNR1)
+    # default to indeterminate under the strict rule, never to called.
+    assert by_gene["HLA-B"].coverage == "indeterminate"
+    assert by_gene["MT-RNR1"].coverage == "indeterminate"
+    assert {c.coverage for c in by_gene.values()} <= {"called", "indeterminate", "not_covered"}
+
+
+def test_file_with_neither_shape_is_an_error(tmp_path):
+    path = tmp_path / "phenotype.json"
+    path.write_text(json.dumps({"matcherMetadata": {}}))
+    with pytest.raises(PharmcatError, match="geneReports"):
+        parse_phenotype_json(
+            path, uncovered_genes=set(), partially_covered_genes=set(),
+            fully_covered_genes={"CYP2C19"},
+        )
+
+
+def test_non_object_gene_report_is_an_error(tmp_path):
+    path = tmp_path / "phenotype.json"
+    path.write_text(json.dumps({"geneReports": {"CYP2C19": ["not", "a", "report"]}}))
+    with pytest.raises(PharmcatError, match="CYP2C19"):
+        parse_phenotype_json(
+            path, uncovered_genes=set(), partially_covered_genes=set(),
+            fully_covered_genes={"CYP2C19"},
+        )

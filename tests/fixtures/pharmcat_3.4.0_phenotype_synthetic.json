@@ -1,0 +1,518 @@
+{
+ "_note": "Trimmed from real PharmCAT 3.4.0 output for tests/fixtures/23andme_full_cyp2c19.txt, a SYNTHETIC genotype file. Only the fields the parser reads are kept.",
+ "matcherMetadata": {
+  "namedAlleleMatcherVersion": "2.0.0",
+  "genomeBuild": "GRCh38.p14"
+ },
+ "geneReports": {
+  "ABCG2": {
+   "geneSymbol": "ABCG2",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "ABCG2",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "ABCG2",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": [
+      "No Result"
+     ]
+    }
+   ]
+  },
+  "CACNA1S": {
+   "geneSymbol": "CACNA1S",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "CACNA1S",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "CACNA1S",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": [
+      "No Result"
+     ]
+    }
+   ]
+  },
+  "CFTR": {
+   "geneSymbol": "CFTR",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "CFTR",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "CFTR",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": [
+      "No Result"
+     ]
+    }
+   ]
+  },
+  "CYP2B6": {
+   "geneSymbol": "CYP2B6",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "CYP2B6",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "CYP2B6",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": [
+      "No Result"
+     ]
+    }
+   ]
+  },
+  "CYP2C19": {
+   "geneSymbol": "CYP2C19",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "CYP2C19",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "CYP2C19",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": [
+      "No Result"
+     ]
+    }
+   ]
+  },
+  "CYP2C9": {
+   "geneSymbol": "CYP2C9",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "CYP2C9",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "CYP2C9",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": [
+      "No Result"
+     ]
+    }
+   ]
+  },
+  "CYP2D6": {
+   "geneSymbol": "CYP2D6",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "CYP2D6",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "CYP2D6",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": [
+      "No Result"
+     ]
+    }
+   ]
+  },
+  "CYP3A4": {
+   "geneSymbol": "CYP3A4",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "CYP3A4",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "CYP3A4",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": [
+      "No Result"
+     ]
+    }
+   ]
+  },
+  "CYP3A5": {
+   "geneSymbol": "CYP3A5",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "CYP3A5",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "CYP3A5",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": [
+      "No Result"
+     ]
+    }
+   ]
+  },
+  "CYP4F2": {
+   "geneSymbol": "CYP4F2",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "CYP4F2",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "CYP4F2",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": []
+    }
+   ]
+  },
+  "DPYD": {
+   "geneSymbol": "DPYD",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "DPYD",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "DPYD",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": [
+      "No Result"
+     ]
+    }
+   ]
+  },
+  "G6PD": {
+   "geneSymbol": "G6PD",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown",
+     "allele1": {
+      "gene": "G6PD",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": null,
+     "phenotypes": [
+      "No Result"
+     ]
+    }
+   ]
+  },
+  "HLA-A": {
+   "geneSymbol": "HLA-A",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "HLA-A",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "HLA-A",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": []
+    }
+   ]
+  },
+  "HLA-B": {
+   "geneSymbol": "HLA-B",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "HLA-B",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "HLA-B",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": []
+    }
+   ]
+  },
+  "IFNL3": {
+   "geneSymbol": "IFNL3",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "IFNL3",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "IFNL3",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": []
+    }
+   ]
+  },
+  "MT-RNR1": {
+   "geneSymbol": "MT-RNR1",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown",
+     "allele1": {
+      "gene": "MT-RNR1",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": null,
+     "phenotypes": [
+      "No Result"
+     ]
+    }
+   ]
+  },
+  "NAT2": {
+   "geneSymbol": "NAT2",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "NAT2",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "NAT2",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": [
+      "No Result"
+     ]
+    }
+   ]
+  },
+  "NUDT15": {
+   "geneSymbol": "NUDT15",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "NUDT15",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "NUDT15",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": [
+      "No Result"
+     ]
+    }
+   ]
+  },
+  "RYR1": {
+   "geneSymbol": "RYR1",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "RYR1",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "RYR1",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": [
+      "No Result"
+     ]
+    }
+   ]
+  },
+  "SLCO1B1": {
+   "geneSymbol": "SLCO1B1",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "SLCO1B1",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "SLCO1B1",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": [
+      "No Result"
+     ]
+    }
+   ]
+  },
+  "TPMT": {
+   "geneSymbol": "TPMT",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "TPMT",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "TPMT",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": [
+      "No Result"
+     ]
+    }
+   ]
+  },
+  "UGT1A1": {
+   "geneSymbol": "UGT1A1",
+   "recommendationDiplotypes": [
+    {
+     "label": "Unknown/Unknown",
+     "allele1": {
+      "gene": "UGT1A1",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "allele2": {
+      "gene": "UGT1A1",
+      "name": "Unknown",
+      "function": null,
+      "reference": false
+     },
+     "phenotypes": [
+      "No Result"
+     ]
+    }
+   ]
+  },
+  "VKORC1": {
+   "geneSymbol": "VKORC1",
+   "recommendationDiplotypes": [
+    {
+     "label": "rs9923231 reference (C)/rs9923231 reference (C)",
+     "allele1": {
+      "gene": "VKORC1",
+      "name": "rs9923231 reference (C)",
+      "function": null,
+      "reference": true
+     },
+     "allele2": {
+      "gene": "VKORC1",
+      "name": "rs9923231 reference (C)",
+      "function": null,
+      "reference": true
+     },
+     "phenotypes": []
+    }
+   ]
+  }
+ }
+}
